@@ -3,10 +3,10 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK 21'
-        maven 'Maven-3.10.2'
+    jdk 'JDK 25'
+    maven 'Maven-3.10.2'
     }
-
+    
     stages {
 
         stage('Checkout GitHub') {
