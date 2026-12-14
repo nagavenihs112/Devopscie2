@@ -21,25 +21,67 @@ package com.example.Devopscie2;
 //        return (double) a / b;
 //    }
 
+//public class Calculator {
+//
+//    // Code Smell: Unused variable
+//    private int unusedValue = 100;
+//
+//    // Code Smell: Duplicate logic and unnecessary variable
+//    public int add(int a, int b) {
+//        int result = a + b;
+//        System.out.println("Addition performed");
+//        return result;
+//    }
+//
+//    // Code Smell: Unnecessary variable
+//    public int subtract(int a, int b) {
+//        int result = a - b;
+//        return result;
+//    }
+//
+//    // Code Smell: Poor naming and unnecessary condition
+//    public int multiply(int a, int b) {
+//        int x = a * b;
+//
+//        if (x >= 0) {
+//            return x;
+//        } else {
+//            return x;
+//        }
+//    }
+//
+//    // Bug: Incorrect division logic
+//    public double divide(double a, double b) {
+//        return a * b;
+//    }
+//
+//    // Code Smell: Magic number
+//    public boolean isPositive(int number) {
+//        if (number > 0) {
+//            return true;
+//        }
+//        return false;
+//    }
+
 public class Calculator {
 
-    // Code Smell: Unused variable
+    // Intentional issue: unused private field
     private int unusedValue = 100;
 
-    // Code Smell: Duplicate logic and unnecessary variable
+    // Intentional issue: unnecessary local variable
     public int add(int a, int b) {
         int result = a + b;
         System.out.println("Addition performed");
         return result;
     }
 
-    // Code Smell: Unnecessary variable
+    // Intentional issue: unnecessary local variable
     public int subtract(int a, int b) {
         int result = a - b;
         return result;
     }
 
-    // Code Smell: Poor naming and unnecessary condition
+    // Intentional issue: redundant conditional
     public int multiply(int a, int b) {
         int x = a * b;
 
@@ -50,17 +92,22 @@ public class Calculator {
         }
     }
 
-    // Bug: Incorrect division logic
+    // Correct division logic
     public double divide(double a, double b) {
-        return a * b;
+        if (b == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        return a / b;
     }
 
-    // Code Smell: Magic number
+    // Intentional issue: redundant if-else
     public boolean isPositive(int number) {
         if (number > 0) {
             return true;
+        } else {
+            return false;
         }
-        return false;
     }
 }
+
 
